@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 280px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0b0d11;
+    color: #dde1f0;
+    padding: 16px;
+  }
+  .logo { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .logo span { color: #f04a24; }
+
+  label { font-size: 10px; color: #6b7290; text-transform: uppercase; letter-spacing: .6px; display: block; margin-bottom: 4px; }
+  select, input {
+    width: 100%; background: #1e2333; border: 1px solid rgba(255,255,255,.1);
+    color: #dde1f0; padding: 7px 10px; border-radius: 7px; font-size: 12px;
+    margin-bottom: 10px; outline: none;
+  }
+  input::placeholder { color: #6b7290; }
+
+  .btn {
+    width: 100%; padding: 9px; border: none; border-radius: 7px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    background: #f04a24; color: #fff; transition: opacity .15s;
+  }
+  .btn:hover { opacity: .85; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  #status {
+    margin-top: 12px; font-size: 11px; color: #6b7290;
+    min-height: 16px; text-align: center;
+  }
+  #status.ok   { color: #22c55e; }
+  #status.err  { color: #ef4444; }
+  #status.load { color: #f59e0b; }
+
+  .progress {
+    margin-top: 10px; background: #1e2333; border-radius: 20px;
+    height: 4px; overflow: hidden; display: none;
+  }
+  .progress-bar {
+    height: 4px; background: #f04a24; border-radius: 20px;
+    width: 0%; transition: width .3s;
+  }
+  .progress.show { display: block; }
+
+  .sep { border: none; border-top: 1px solid rgba(255,255,255,.07); margin: 12px 0; }
+  .note { font-size: 10px; color: #6b7290; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="logo">GC <span>Analytics</span></div>
+
+<label>Meses para analisar</label>
+<select id="monthCount">
+  <option value="1">Último mês</option>
+  <option value="2">2 meses</option>
+  <option value="3" selected>3 meses</option>
+  <option value="6">6 meses</option>
+</select>
+
+<label>ID do jogador (opcional)</label>
+<input id="playerId" type="text" placeholder="Ex: 875016 — vazio = seu perfil">
+
+<button class="btn" id="btnRun">▶ Coletar e Analisar</button>
+
+<div class="progress" id="progress"><div class="progress-bar" id="pbar"></div></div>
+<div id="status">Aguardando...</div>
+
+<hr class="sep">
+<div class="note">
+  O servidor Python precisa estar rodando:<br>
+  <code style="color:#f59e0b">python server.py</code>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

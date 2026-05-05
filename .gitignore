@@ -1,0 +1,13 @@
+# Arquivos gerados
+dashboard.html
+__pycache__/
+*.pyc
+*.pyo
+
+# Config com dados pessoais (IDs de amigos)
+# Use config.example.js como base e crie seu próprio config.js
+config.js
+
+# Ambiente Python
+venv/
+.env

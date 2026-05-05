@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "GC Analytics",
+  "version": "1.0",
+  "description": "Coleta partidas do Gamers Club e envia para análise local",
+
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://gamersclub.com.br/*",
+    "http://localhost:5001/*"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+
+  "icons": {
+    "48": "icon.png"
+  }
+}
